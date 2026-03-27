@@ -3,43 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Creathief</title>
+<meta name="description" content="Creathief builds systems that turn proven ideas into growth.">
+<title>Creathief — Systems for Growth</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
 
 <style>
 body { font-family: 'Inter', sans-serif; }
 html { scroll-behavior: smooth; }
-
 #progress { position: fixed; top:0; left:0; height:2px; width:0%; z-index:9999; background: linear-gradient(90deg,#ff0050,#0064ff); }
-
 .fade-in { opacity: 0; transform: translateY(40px); transition: all 0.9s cubic-bezier(.2,.8,.2,1); }
 .fade-in.visible { opacity: 1; transform: translateY(0); }
-
 .glow:hover { box-shadow: 0 0 40px rgba(255,0,80,0.4), 0 0 80px rgba(0,100,255,0.25); }
-
 .blob { position:absolute; width:600px; height:600px; border-radius:50%; background: radial-gradient(circle, rgba(255,0,80,0.35), transparent 60%); filter: blur(120px); animation: float 12s ease-in-out infinite; }
 @keyframes float { 0%,100% { transform: translate(0,0);} 50% { transform: translate(40px,-40px);} }
-
 .pulse { animation: pulse 2s infinite; }
 @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(255,255,255,0.3);}70%{box-shadow:0 0 0 12px rgba(255,255,255,0);}100%{box-shadow:0 0 0 0 rgba(255,255,255,0);} }
-
 .cursor { position:fixed;width:14px;height:14px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;transform:translate(-50%,-50%);z-index:9999; }
-
-/* graph animation */
-.line {
-  stroke-dasharray: 400;
-  stroke-dashoffset: 400;
-  animation: draw 3s ease forwards;
-}
-@keyframes draw {
-  to { stroke-dashoffset: 0; }
-}
-
-/* blinking dot */
+.line { stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw 3s ease forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
 .blink { animation: blink 1.2s infinite; }
 @keyframes blink { 0%,100%{opacity:1;}50%{opacity:0.2;} }
-
 </style>
 </head>
 
@@ -49,117 +33,110 @@ html { scroll-behavior: smooth; }
 <div class="cursor" id="cursor"></div>
 
 <!-- NAV -->
-<div class="fixed top-0 w-full z-50 backdrop-blur bg-black/30 px-10 py-4 flex justify-between">
-<div class="font-semibold">CREATHIEF</div>
-<button onclick="scrollToBooking()" class="bg-white text-black px-4 py-2 rounded-lg pulse">Let’s Talk</button>
-</div>
+<nav class="fixed top-0 w-full z-50 backdrop-blur bg-black/30 px-6 md:px-10 py-4 flex justify-between items-center">
+  <div class="font-semibold tracking-wide">CREATHIEF</div>
+  <button aria-label="Book call" onclick="scrollToBooking()" class="bg-white text-black px-4 py-2 rounded-lg pulse">Let’s Talk</button>
+</nav>
 
 <!-- HERO -->
-<section class="min-h-screen flex items-center px-10 relative overflow-hidden">
-<div class="blob top-20 left-20"></div>
-<div class="blob bottom-0 right-0"></div>
+<header class="min-h-screen flex items-center px-6 md:px-10 relative overflow-hidden">
+  <div class="blob top-20 left-20"></div>
+  <div class="blob bottom-0 right-0"></div>
 
-<div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center relative z-10">
-<div class="fade-in">
-<h1 class="text-6xl md:text-8xl font-extrabold leading-tight mb-6">
-WE STEAL WHAT WORKS.<br>WE MAKE IT BETTER.
-</h1>
-<p class="text-gray-400 mb-6 text-xl">
-We remix proven ideas into systems that print attention and convert it into revenue.
-</p>
-<div class="flex gap-4">
-<button onclick="scrollToBooking()" class="bg-white text-black px-6 py-3 rounded-xl font-medium glow">Let’s Talk</button>
-<a href="#architecture" class="border border-gray-600 px-6 py-3 rounded-xl hover:bg-white hover:text-black transition">See the system</a>
-</div>
-</div>
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center relative z-10">
+    <div class="fade-in">
+      <h1 class="text-5xl md:text-8xl font-extrabold leading-tight mb-6">
+        We take what works,<br>then turn it into growth.
+      </h1>
+      <p class="text-gray-400 mb-6 text-lg md:text-xl">
+        We identify proven patterns, refine them, and engineer systems that attract attention and convert it into revenue.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <button onclick="scrollToBooking()" class="bg-white text-black px-6 py-3 rounded-xl font-medium glow">Let’s Talk</button>
+        <a href="#dashboard" class="border border-gray-600 px-6 py-3 rounded-xl hover:bg-white hover:text-black transition">See the system</a>
+      </div>
+    </div>
 
-<div class="h-[500px] bg-gradient-to-r from-red-500 to-blue-500 rounded-3xl opacity-70 blur-2xl"></div>
-</div>
-</section>
+    <div class="h-[380px] md:h-[500px] bg-gradient-to-r from-red-500 to-blue-500 rounded-3xl opacity-70 blur-2xl"></div>
+  </div>
+</header>
 
 <!-- DASHBOARD -->
-<section class="py-40 px-10">
-<div class="max-w-6xl mx-auto">
-<h2 class="text-5xl font-bold mb-16 text-center fade-in">Live system preview</h2>
+<section id="dashboard" class="py-32 md:py-40 px-6 md:px-10">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="text-4xl md:text-5xl font-bold mb-12 md:mb-16 text-center fade-in">Live system preview</h2>
 
-<div class="bg-[#111] border border-gray-800 rounded-3xl p-8 shadow-2xl fade-in">
+    <div class="bg-[#111] border border-gray-800 rounded-3xl p-6 md:p-8 shadow-2xl fade-in">
 
-<div class="flex justify-between mb-6 text-sm text-gray-400">
-<span class="blink text-green-400">● LIVE</span>
-<span>AI optimizing campaigns...</span>
-</div>
+      <div class="flex justify-between mb-6 text-sm text-gray-400">
+        <span class="blink text-green-400">● LIVE</span>
+        <span>AI optimizing campaigns…</span>
+      </div>
 
-<div class="grid md:grid-cols-3 gap-6 mb-10">
-<div class="bg-[#0f0f14] p-6 rounded-2xl"><p class="text-gray-500 text-sm">Revenue</p><h3 class="text-3xl font-bold">$124,320</h3></div>
-<div class="bg-[#0f0f14] p-6 rounded-2xl"><p class="text-gray-500 text-sm">Leads</p><h3 class="text-3xl font-bold">+312%</h3></div>
-<div class="bg-[#0f0f14] p-6 rounded-2xl"><p class="text-gray-500 text-sm">Conversion</p><h3 class="text-3xl font-bold">6.8%</h3></div>
-</div>
+      <div class="grid md:grid-cols-3 gap-4 md:gap-6 mb-8 md:mb-10">
+        <div class="bg-[#0f0f14] p-5 md:p-6 rounded-2xl"><p class="text-gray-500 text-sm">Revenue</p><h3 class="text-2xl md:text-3xl font-bold">$124,320</h3></div>
+        <div class="bg-[#0f0f14] p-5 md:p-6 rounded-2xl"><p class="text-gray-500 text-sm">Leads</p><h3 class="text-2xl md:text-3xl font-bold">+312%</h3></div>
+        <div class="bg-[#0f0f14] p-5 md:p-6 rounded-2xl"><p class="text-gray-500 text-sm">Conversion</p><h3 class="text-2xl md:text-3xl font-bold">6.8%</h3></div>
+      </div>
 
-<svg viewBox="0 0 400 120" class="w-full h-[200px]">
-<polyline class="line" fill="none" stroke="#00ffcc" stroke-width="3" points="0,100 50,80 100,90 150,60 200,70 250,40 300,50 350,20 400,30" />
-</svg>
+      <svg viewBox="0 0 400 120" class="w-full h-[160px] md:h-[200px]">
+        <polyline class="line" fill="none" stroke="#00ffcc" stroke-width="3" points="0,100 50,80 100,90 150,60 200,70 250,40 300,50 350,20 400,30" />
+      </svg>
 
-</div>
-</div>
+    </div>
+  </div>
 </section>
 
 <!-- BEFORE AFTER -->
-<section class="py-40 px-10">
-<div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10">
+<section class="py-32 md:py-40 px-6 md:px-10">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-6 md:gap-10">
 
-<div class="bg-[#111] p-8 rounded-2xl fade-in">
-<h3 class="text-xl mb-4">Before</h3>
-<ul class="text-gray-400 space-y-2">
-<li>❌ random marketing</li>
-<li>❌ no clear funnel</li>
-<li>❌ manual work</li>
-</ul>
-</div>
+    <div class="bg-[#111] p-6 md:p-8 rounded-2xl fade-in">
+      <h3 class="text-xl mb-4">Before</h3>
+      <ul class="text-gray-400 space-y-2">
+        <li>❌ random marketing</li>
+        <li>❌ no clear funnel</li>
+        <li>❌ manual work</li>
+      </ul>
+    </div>
 
-<div class="bg-[#111] p-8 rounded-2xl fade-in border border-green-500">
-<h3 class="text-xl mb-4">After</h3>
-<ul class="text-gray-400 space-y-2">
-<li>✅ predictable leads</li>
-<li>✅ optimized funnel</li>
-<li>✅ automated systems</li>
-</ul>
-</div>
+    <div class="bg-[#111] p-6 md:p-8 rounded-2xl fade-in border border-green-500">
+      <h3 class="text-xl mb-4">After</h3>
+      <ul class="text-gray-400 space-y-2">
+        <li>✅ predictable leads</li>
+        <li>✅ optimized funnel</li>
+        <li>✅ automated systems</li>
+      </ul>
+    </div>
 
-</div>
+  </div>
 </section>
 
 <!-- BOOKING -->
-<section id="booking" class="py-40 text-center">
-<h2 class="text-6xl font-bold mb-10">Let’s build something unfair</h2>
-<div class="max-w-4xl mx-auto">
-<iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0" class="w-full h-[600px] rounded-2xl"></iframe>
-</div>
+<section id="booking" class="py-32 md:py-40 text-center px-6">
+  <h2 class="text-4xl md:text-6xl font-bold mb-8 md:mb-10">Let’s build something unfair</h2>
+  <div class="max-w-4xl mx-auto">
+    <iframe title="Book a call" src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0" class="w-full h-[520px] md:h-[600px] rounded-2xl"></iframe>
+  </div>
 </section>
 
 <footer class="py-10 text-center text-gray-500">© 2026 Creathief</footer>
 
 <script>
-function scrollToBooking() {
-  document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
-}
+function scrollToBooking() { document.getElementById('booking').scrollIntoView({ behavior: 'smooth' }); }
 
 const elements = document.querySelectorAll('.fade-in');
-const observer = new IntersectionObserver(entries => {
-entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
-});
+const observer = new IntersectionObserver(entries => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); }); });
 elements.forEach(el => observer.observe(el));
 
 window.onscroll = () => {
-const scroll = document.documentElement.scrollTop;
-const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-document.getElementById('progress').style.width = (scroll/height)*100 + '%';
+  const scroll = document.documentElement.scrollTop;
+  const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  document.getElementById('progress').style.width = (scroll/height)*100 + '%';
 };
 
 const cursor = document.getElementById('cursor');
-document.addEventListener('mousemove', e => {
-cursor.style.left = e.clientX + 'px';
-cursor.style.top = e.clientY + 'px';
-});
+document.addEventListener('mousemove', e => { cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px'; });
 </script>
 
 </body>
