@@ -9,101 +9,95 @@
 
   <style>
     body { font-family: 'Inter', sans-serif; }
-
-    /* smooth scroll */
     html { scroll-behavior: smooth; }
 
-    /* fade in animation */
-    .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+    /* scroll progress */
+    #progress { position: fixed; top:0; left:0; height:2px; width:0%; z-index:9999; background: linear-gradient(90deg,#ff0050,#0064ff); }
+
+    /* fade */
+    .fade-in { opacity: 0; transform: translateY(40px); transition: all 0.9s cubic-bezier(.2,.8,.2,1); }
     .fade-in.visible { opacity: 1; transform: translateY(0); }
 
     /* glow */
-    .glow:hover { box-shadow: 0 0 40px rgba(255,0,80,0.3), 0 0 60px rgba(0,100,255,0.2); }
+    .glow:hover { box-shadow: 0 0 40px rgba(255,0,80,0.4), 0 0 80px rgba(0,100,255,0.25); }
 
-    /* gradient blur bg */
-    .blur-bg {
-      position: absolute;
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, rgba(255,0,80,0.4), transparent 60%);
-      filter: blur(120px);
-      z-index: 0;
+    /* gradient blob */
+    .blob {
+      position:absolute; width:600px; height:600px; border-radius:50%;
+      background: radial-gradient(circle, rgba(255,0,80,0.35), transparent 60%);
+      filter: blur(120px); animation: float 12s ease-in-out infinite;
     }
+
+    @keyframes float {
+      0%,100% { transform: translate(0,0); }
+      50% { transform: translate(40px, -40px); }
+    }
+
+    /* button pulse */
+    .pulse { animation: pulse 2s infinite; }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.3); }
+      70% { box-shadow: 0 0 0 12px rgba(255,255,255,0); }
+      100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+    }
+
+    /* custom cursor */
+    .cursor { position:fixed; width:14px; height:14px; border-radius:50%; background:#fff; mix-blend-mode:difference; pointer-events:none; transform:translate(-50%,-50%); z-index:9999; }
+
   </style>
 </head>
 
-<body class="bg-[#0B0B0F] text-white">
+<body class="bg-[#0B0B0F] text-white overflow-x-hidden">
 
-<!-- NAVBAR -->
-<div class="fixed top-0 w-full z-50 backdrop-blur bg-black/30 px-10 py-4 flex justify-between items-center">
+<div id="progress"></div>
+<div class="cursor" id="cursor"></div>
+
+<!-- NAV -->
+<div class="fixed top-0 w-full z-50 backdrop-blur bg-black/30 px-10 py-4 flex justify-between">
   <div class="font-semibold">CREATHIEF</div>
-  <button onclick="scrollToBooking()" class="bg-white text-black px-4 py-2 rounded-lg">Book</button>
+  <button onclick="scrollToBooking()" class="bg-white text-black px-4 py-2 rounded-lg pulse">Let’s Talk</button>
 </div>
 
 <!-- HERO -->
 <section class="min-h-screen flex items-center px-10 relative overflow-hidden">
-  <div class="blur-bg top-20 left-20"></div>
+  <div class="blob top-20 left-20"></div>
+  <div class="blob bottom-0 right-0"></div>
 
   <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center relative z-10">
     <div class="fade-in">
-      <h1 class="text-5xl md:text-7xl font-extrabold leading-tight mb-6">
-        WE TAKE WHAT WORKS.<br>WE BUILD WHAT SELLS.
+      <h1 class="text-6xl md:text-8xl font-extrabold leading-tight mb-6">
+        WE STEAL WHAT WORKS.<br>WE MAKE IT BETTER.
       </h1>
-      <p class="text-gray-400 mb-6 text-lg">
-        Branding, marketing and automation — combined into systems that drive real growth.
+      <p class="text-gray-400 mb-6 text-xl">
+        We remix proven ideas into systems that print attention and convert it into revenue.
       </p>
       <div class="flex gap-4">
-        <button onclick="scrollToBooking()" class="bg-white text-black px-6 py-3 rounded-xl font-medium glow">Book a Call</button>
-        <a href="#architecture" class="border border-gray-600 px-6 py-3 rounded-xl hover:bg-white hover:text-black transition">View System</a>
+        <button onclick="scrollToBooking()" class="bg-white text-black px-6 py-3 rounded-xl font-medium glow">Let’s Talk</button>
+        <a href="#architecture" class="border border-gray-600 px-6 py-3 rounded-xl hover:bg-white hover:text-black transition">See the system</a>
       </div>
     </div>
 
-    <div class="h-[450px] bg-gradient-to-r from-red-500 to-blue-500 rounded-3xl opacity-70 blur-xl"></div>
+    <div class="h-[500px] bg-gradient-to-r from-red-500 to-blue-500 rounded-3xl opacity-70 blur-2xl"></div>
   </div>
 </section>
 
 <!-- VIDEO -->
-<section class="py-32 text-center fade-in">
-  <h2 class="text-4xl font-bold mb-8">See how Creathief works</h2>
-  <div class="max-w-4xl mx-auto aspect-video rounded-2xl overflow-hidden">
-    <iframe class="w-full h-full" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allowfullscreen></iframe>
+<section class="py-40 text-center fade-in">
+  <h2 class="text-4xl font-bold mb-10">Watch us turn ideas into advantage</h2>
+  <div class="max-w-4xl mx-auto aspect-video rounded-2xl overflow-hidden border border-gray-800">
+    <iframe class="w-full h-full" src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
   </div>
 </section>
 
-<!-- ARCHITECTURE -->
+<!-- ARCH -->
 <section id="architecture" class="py-40 px-10 max-w-6xl mx-auto">
-  <h2 class="text-5xl font-bold mb-24">This is how growth is built</h2>
+  <h2 class="text-5xl font-bold mb-24">Our unfair advantage engine</h2>
 
   <div class="space-y-32">
-    <div class="fade-in">
-      <p class="text-gray-600 text-6xl">01</p>
-      <h3 class="text-3xl font-semibold">Discovery</h3>
-      <p class="text-gray-400">We break your market down to its core. No assumptions. Only data.</p>
-    </div>
-
-    <div class="fade-in">
-      <p class="text-gray-600 text-6xl">02</p>
-      <h3 class="text-3xl font-semibold">Identity</h3>
-      <p class="text-gray-400">A premium brand built to command attention and trust.</p>
-    </div>
-
-    <div class="fade-in">
-      <p class="text-gray-600 text-6xl">03</p>
-      <h3 class="text-3xl font-semibold">Engine</h3>
-      <p class="text-gray-400">High-performance products built to convert and scale.</p>
-    </div>
-
-    <div class="fade-in">
-      <p class="text-gray-600 text-6xl">04</p>
-      <h3 class="text-3xl font-semibold">Offensive</h3>
-      <p class="text-gray-400">Campaigns engineered to capture attention and drive demand.</p>
-    </div>
-
-    <div class="fade-in">
-      <p class="text-gray-600 text-6xl">05</p>
-      <h3 class="text-3xl font-semibold">Autopilot</h3>
-      <p class="text-gray-400">AI systems that execute, optimize and scale.</p>
-    </div>
+    <div class="fade-in"><p class="text-gray-600 text-7xl">01</p><h3 class="text-3xl">We analyze</h3><p class="text-gray-400">Find what already works and break it down.</p></div>
+    <div class="fade-in"><p class="text-gray-600 text-7xl">02</p><h3 class="text-3xl">We upgrade</h3><p class="text-gray-400">Make it faster, cleaner, sharper.</p></div>
+    <div class="fade-in"><p class="text-gray-600 text-7xl">03</p><h3 class="text-3xl">We launch</h3><p class="text-gray-400">Put it in front of the right people.</p></div>
+    <div class="fade-in"><p class="text-gray-600 text-7xl">04</p><h3 class="text-3xl">We scale</h3><p class="text-gray-400">Turn traction into growth.</p></div>
   </div>
 </section>
 
@@ -112,18 +106,18 @@
   <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
 
     <div class="border border-gray-800 p-8 rounded-2xl glow hover:scale-105 transition fade-in">
-      <h3 class="text-xl font-semibold mb-2">Creation</h3>
-      <p class="text-gray-400">Branding, websites and apps built to scale.</p>
+      <h3 class="text-xl mb-2">Creation</h3>
+      <p class="text-gray-400">We build what people remember.</p>
     </div>
 
     <div class="border border-gray-800 p-8 rounded-2xl glow hover:scale-105 transition fade-in">
-      <h3 class="text-xl font-semibold mb-2">Growth</h3>
-      <p class="text-gray-400">Campaigns that generate demand.</p>
+      <h3 class="text-xl mb-2">Growth</h3>
+      <p class="text-gray-400">We bring traffic that converts.</p>
     </div>
 
     <div class="border border-gray-800 p-8 rounded-2xl glow hover:scale-105 transition fade-in">
-      <h3 class="text-xl font-semibold mb-2">Automation</h3>
-      <p class="text-gray-400">AI systems that remove manual work.</p>
+      <h3 class="text-xl mb-2">Automation</h3>
+      <p class="text-gray-400">We replace manual work with systems.</p>
     </div>
 
   </div>
@@ -135,15 +129,15 @@
   <div class="fade-in">
     <h2 class="text-4xl font-bold mb-6">Partnership Model</h2>
     <p class="text-gray-400 mb-6 text-lg">
-      We don’t just work for you. We grow with you. Our model combines execution with performance-based upside.
+      We win when you win. Simple.
     </p>
-    <button onclick="scrollToBooking()" class="bg-white text-black px-6 py-3 rounded-xl glow">Start a Partnership</button>
+    <button onclick="scrollToBooking()" class="bg-white text-black px-6 py-3 rounded-xl glow">Start partnership</button>
   </div>
 
   <div class="space-y-6 text-gray-300 fade-in">
-    <p>01 — Foundation</p>
-    <p>02 — Execution</p>
-    <p>03 — Alignment</p>
+    <p>01 — Build</p>
+    <p>02 — Launch</p>
+    <p>03 — Optimize</p>
     <p>04 — Scale</p>
   </div>
 
@@ -151,7 +145,7 @@
 
 <!-- BOOKING -->
 <section id="booking" class="py-40 text-center">
-  <h2 class="text-5xl font-bold mb-10">Book a Call</h2>
+  <h2 class="text-6xl font-bold mb-10">Let’s build something unfair</h2>
   <div class="max-w-4xl mx-auto">
     <iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0" class="w-full h-[600px] rounded-2xl"></iframe>
   </div>
@@ -159,30 +153,39 @@
 
 <!-- CTA -->
 <section class="py-32 text-center bg-gradient-to-r from-red-500 to-blue-500">
-  <h2 class="text-5xl font-bold mb-6">Ready to build something that grows?</h2>
-  <button onclick="scrollToBooking()" class="bg-black text-white px-10 py-4 rounded-xl">Book a Call</button>
+  <h2 class="text-5xl font-bold mb-6">Ready to outgrow your competition?</h2>
+  <button onclick="scrollToBooking()" class="bg-black text-white px-10 py-4 rounded-xl">Let’s Talk</button>
 </section>
 
-<!-- FOOTER -->
-<footer class="py-10 text-center text-gray-500">
-  © 2026 Creathief
-</footer>
+<footer class="py-10 text-center text-gray-500">© 2026 Creathief</footer>
 
 <script>
   function scrollToBooking() {
     document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
   }
 
+  // fade in
   const elements = document.querySelectorAll('.fade-in');
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
+      if (entry.isIntersecting) entry.target.classList.add('visible');
     });
   });
-
   elements.forEach(el => observer.observe(el));
+
+  // progress bar
+  window.onscroll = () => {
+    const scroll = document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    document.getElementById('progress').style.width = (scroll/height)*100 + '%';
+  };
+
+  // cursor
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
 </script>
 
 </body>
